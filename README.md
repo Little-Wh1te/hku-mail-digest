@@ -1,7 +1,5 @@
 # HKU 邮件摘要 · macOS
 
-> 把港大邮箱读成一份「今天该做什么」的本地 macOS 应用：**大模型逐封归类 + 一句话概括 + 截止提醒 + 每日概览**。
-
 <p>
   <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13.0%2B-blue">
   <img alt="SwiftUI" src="https://img.shields.io/badge/SwiftUI-AppKit-orange">
