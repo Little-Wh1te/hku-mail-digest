@@ -1,0 +1,23 @@
+# 本地邮件快照、登录态与密钥：绝不入库
+.data/
+.browser/
+.tools/
+学校邮箱_重要邮件_*.md
+.hku_key
+secrets/
+.env
+
+# 构建产物与缓存
+build/
+app/build/
+app/.cache/
+*.dmg
+*.pkg
+
+# macOS
+.DS_Store
+
+# Xcode / SwiftPM（如以后加了工程文件）
+.swiftpm/
+*.xcuserstate
+DerivedData/

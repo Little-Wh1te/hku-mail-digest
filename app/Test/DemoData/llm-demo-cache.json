@@ -1,0 +1,692 @@
+{
+ "version": 2,
+ "promptVersion": "taxonomy-2026-12-v2",
+ "model": "DeepSeek-V4.1-Flash-1017",
+ "endpoint": "https://api.hku.hk/foundry/student/models/chat/completions",
+ "entries": {
+  "demo-01": {
+   "signature": "5c4ebc2825e9a5ad7f2a1f9e581e3beb05e034deab99cf33245aabda54da7929",
+   "result": {
+    "id": "demo-01",
+    "category": "course",
+    "importance": 4,
+    "kind": "作业截止",
+    "summary": "DEMO101 期末报告与展示 PPT 须于 2027 年 1 月 8 日 23:59 前在 DemoLMS 提交，每组各一份。",
+    "action": "1月8日 23:59 前在 DemoLMS 提交期末报告与 PPT",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2027-01-08 23:59",
+      "raw": "uploaded to DemoLMS by 8 January 2027, 23:59"
+     }
+    ],
+    "course_code": "DEMO101",
+    "org": "Demo School",
+    "role": "",
+    "channel": "DemoLMS",
+    "link": ""
+   }
+  },
+  "demo-02": {
+   "signature": "59bcef6d93c2958e6fb785567abde2ad14928f8bca3fc499f706aab5316dc2e0",
+   "result": {
+    "id": "demo-02",
+    "category": "admin",
+    "importance": 2,
+    "kind": "校园交通",
+    "summary": "学院公布 12 月 14–20 日硕士生免费穿梭巴士（九龙塘 / 数码港）时刻表，乘车需出示学生证。",
+    "action": "",
+    "action_required": false,
+    "deadlines": [],
+    "course_code": "",
+    "org": "Demo Programme Office",
+    "role": "",
+    "channel": "",
+    "link": ""
+   }
+  },
+  "demo-03": {
+   "signature": "c6f4b58ecaa66d3724004bb892e0b509ea3fc1cc1c70019fb097b89b8afbcac3",
+   "result": {
+    "id": "demo-03",
+    "category": "admin",
+    "importance": 3,
+    "kind": "选举通知",
+    "summary": "12 月 18 日 15:30 线上举行研究生代表选举会议，报名及提问截止当日 12:00。",
+    "action": "12月18日 12:00 前在线报名并提交提问",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-18 12:00",
+      "raw": "register and submit questions by 12:00 noon, 18 December 2026"
+     }
+    ],
+    "course_code": "",
+    "org": "Demo General Office",
+    "role": "",
+    "channel": "DemoMeet",
+    "link": ""
+   }
+  },
+  "demo-04": {
+   "signature": "afe0c4f76af3dcbb24b67bbeb79a928e497d4cedb26c03eede477e00b06ed080",
+   "result": {
+    "id": "demo-04",
+    "category": "noise",
+    "importance": 2,
+    "kind": "活动汇总",
+    "summary": "本周校园活动汇总：冬日音乐会、射箭体验班与周末市集，可直接查看报名链接。",
+    "action": "",
+    "action_required": false,
+    "deadlines": [],
+    "course_code": "",
+    "org": "",
+    "role": "",
+    "channel": "",
+    "link": ""
+   }
+  },
+  "demo-05": {
+   "signature": "eab005d3e4b4f8a8e8056ccb63ea0208996869ac698f80db73fb610dc5ee986d",
+   "result": {
+    "id": "demo-05",
+    "category": "career",
+    "importance": 4,
+    "kind": "企业参访",
+    "summary": "示例学院组织 1 月 8 日 14:00–17:00 参观 Example Logistics 香港总部，报名截止 12 月 18 日 12:00，名额有限。",
+    "action": "12月18日 12:00 前在 Demo Portal 报名",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-18 12:00",
+      "raw": "registration closes at 12:00 noon on 18 December 2026"
+     }
+    ],
+    "course_code": "",
+    "org": "Demo Career Centre",
+    "role": "",
+    "channel": "Demo Portal",
+    "link": ""
+   }
+  },
+  "demo-06": {
+   "signature": "6300516fab6b7e88f821c30750f2b702d13f050928a5ba9d4dd421560d3cb850",
+   "result": {
+    "id": "demo-06",
+    "category": "course",
+    "importance": 4,
+    "kind": "案例讨论",
+    "summary": "DEMO102 的 Case 2 和 3 已上传 DemoLMS：12 月 16 日周三课堂小组分享，12 月 19 日周六开放讨论。",
+    "action": "准备 Case 2 小组分享，12 月 16 日课堂展示",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-16",
+      "raw": "a short sharing in class on Wednesday, 16 December"
+     },
+     {
+      "date": "2026-12-19",
+      "raw": "an open discussion on Saturday, 19 December"
+     }
+    ],
+    "course_code": "DEMO102",
+    "org": "Demo School",
+    "role": "",
+    "channel": "DemoLMS",
+    "link": ""
+   }
+  },
+  "demo-07": {
+   "signature": "0d23c8b884fbce164806057efaad5f9e51f3a1564ca8240bbfd6e814ec359ffa",
+   "result": {
+    "id": "demo-07",
+    "category": "career",
+    "importance": 4,
+    "kind": "岗位内推",
+    "summary": "Acme Demo Retail 招聘 2027 年 1–6 月市场实习生，12 月 11 日 23:59 前把简历发至 careers@example.edu。",
+    "action": "今天 23:59 前把简历发至 careers@example.edu",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-11 23:59",
+      "raw": "send a CV to careers@example.edu by 11 December 2026, 23:59"
+     }
+    ],
+    "course_code": "",
+    "org": "Acme Demo Retail",
+    "role": "Marketing Intern",
+    "channel": "邮件投递",
+    "link": ""
+   }
+  },
+  "demo-08": {
+   "signature": "b6276388885b9a070d15a9f1801eef039301592ac87295bd09f91d2605a83760",
+   "result": {
+    "id": "demo-08",
+    "category": "noise",
+    "importance": 1,
+    "kind": "提交回执",
+    "summary": "DemoLMS 确认你已提交 DEMO102 Lecture 3 课堂作业（3 takeaways）。",
+    "action": "",
+    "action_required": false,
+    "deadlines": [],
+    "course_code": "DEMO102",
+    "org": "",
+    "role": "",
+    "channel": "",
+    "link": ""
+   }
+  },
+  "demo-09": {
+   "signature": "fc458f48ed0b15dd70920c99861ae57e6c820f4960bf2d8f4db4ea0059848623",
+   "result": {
+    "id": "demo-09",
+    "category": "course",
+    "importance": 4,
+    "kind": "说明会",
+    "summary": "12 月 12 日 15:00 线上举行 Capstone 说明会，需提前报名，会后分配项目导师。",
+    "action": "12月12日 15:00 前报名 Capstone 说明会",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-12 15:00",
+      "raw": "register by 15:00 on 12 December 2026"
+     }
+    ],
+    "course_code": "",
+    "org": "Demo Programme Office",
+    "role": "",
+    "channel": "DemoMeet",
+    "link": ""
+   }
+  },
+  "demo-10": {
+   "signature": "d67b0c02286b0b2ae07740c34e74e714955d95557d179cd6481865b105656f69",
+   "result": {
+    "id": "demo-10",
+    "category": "admin",
+    "importance": 4,
+    "kind": "缴费账单",
+    "summary": "财务处已发出第二学期账单（HK$42,000），须于 12 月 22 日前在 Portal 缴清。",
+    "action": "12月22日前在 Portal 缴清第二学期账单",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-22",
+      "raw": "must be paid by 22 December 2026"
+     }
+    ],
+    "course_code": "",
+    "org": "Demo Finance Office",
+    "role": "",
+    "channel": "Demo Portal",
+    "link": ""
+   }
+  },
+  "demo-11": {
+   "signature": "b1694e6989c3e337dc1960c7651b8775ede32112177ab59489babeba03e67728",
+   "result": {
+    "id": "demo-11",
+    "category": "course",
+    "importance": 5,
+    "kind": "分组截止",
+    "summary": "DEMO101 小组名单已公布，Case 2 至 Case 4 分别于 12 月 21 日、1 月 7 日、1 月 14 日截止。",
+    "action": "记入日历：12月21日交 Case 2、1月7日交 Case 3、1月14日交 Case 4",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-21",
+      "raw": "Case 2 is due on 21 December 2026"
+     },
+     {
+      "date": "2027-01-07",
+      "raw": "Case 3 on 7 January 2027"
+     },
+     {
+      "date": "2027-01-14",
+      "raw": "Case 4 on 14 January 2027"
+     }
+    ],
+    "course_code": "DEMO101",
+    "org": "Demo School",
+    "role": "",
+    "channel": "DemoLMS",
+    "link": ""
+   }
+  },
+  "demo-12": {
+   "signature": "59b26e2f3ab3541fab749f11e380518ae3b59d35835df2b50cf56275ace32c59",
+   "result": {
+    "id": "demo-12",
+    "category": "course",
+    "importance": 5,
+    "kind": "考勤警告",
+    "summary": "DEMO101 第一次考勤警告：已缺 2 节，缺课超过 3 节将不及格，请尽快联系课程办公室核实。",
+    "action": "立即联系课程办公室核实缺课记录，之后每节课人脸打卡两次",
+    "action_required": true,
+    "deadlines": [],
+    "course_code": "DEMO101",
+    "org": "Demo Course Office",
+    "role": "",
+    "channel": "邮件回复",
+    "link": ""
+   }
+  },
+  "demo-13": {
+   "signature": "edbe4f34925326e39ccd47956e4b065e30e97b645a0593ff245dac63a7b3edf3",
+   "result": {
+    "id": "demo-13",
+    "category": "personal",
+    "importance": 3,
+    "kind": "小组沟通",
+    "summary": "组员 Lihua 提议周五晚 8 点线上讨论小组展示分工，请回复确认时间。",
+    "action": "回复 Lihua 确认周五讨论时间",
+    "action_required": true,
+    "deadlines": [],
+    "course_code": "",
+    "org": "",
+    "role": "",
+    "channel": "",
+    "link": ""
+   }
+  },
+  "demo-14": {
+   "signature": "13f005b890adf351e0676b1fe7d820d661b7bd29008b959ed8921b4810e0f41e",
+   "result": {
+    "id": "demo-14",
+    "category": "career",
+    "importance": 4,
+    "kind": "实习机会",
+    "summary": "Sample Agency 招聘 2027 年 1–6 月市场实习生，12 月 15 日 23:59 前投递简历。",
+    "action": "12月15日 23:59 前投递简历",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-15 23:59",
+      "raw": "apply by 15 December 2026, 23:59"
+     }
+    ],
+    "course_code": "",
+    "org": "Sample Agency",
+    "role": "Marketing Intern",
+    "channel": "邮件投递",
+    "link": ""
+   }
+  },
+  "demo-15": {
+   "signature": "ff5d0680cdb267b4b2bfc7fc66a1a7bf0afd5be912baef8315bb06c72ca97317",
+   "result": {
+    "id": "demo-15",
+    "category": "career",
+    "importance": 4,
+    "kind": "职业工作坊",
+    "summary": "职业发展中心案例面试训练营：12 月 9 日 18:00 报名截止。",
+    "action": "尽快报名并参加 Case Interview Bootcamp",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-09 18:00",
+      "raw": "register by 18:00 on 9 December 2026"
+     }
+    ],
+    "course_code": "",
+    "org": "Demo Career Centre",
+    "role": "",
+    "channel": "",
+    "link": ""
+   }
+  },
+  "demo-16": {
+   "signature": "fc58fc78b839f411ce41d567bd402de9d7a5460685ef8dc1b3b14395763d6dea",
+   "result": {
+    "id": "demo-16",
+    "category": "career",
+    "importance": 4,
+    "kind": "企业参访",
+    "summary": "12 月 8 日深圳企业参访：走访科技公司并当天往返，需提前报名。",
+    "action": "尽快报名并确认深圳参访行程",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-08 08:10",
+      "raw": "coach departs at 08:10 on 8 December 2026"
+     }
+    ],
+    "course_code": "",
+    "org": "Demo Career Centre",
+    "role": "",
+    "channel": "Demo Portal",
+    "link": ""
+   }
+  },
+  "demo-17": {
+   "signature": "c72af6ade996604b50921923fe3ad67cc6ff076b9cf85a709b21d0387987652c",
+   "result": {
+    "id": "demo-17",
+    "category": "course",
+    "importance": 4,
+    "kind": "选课注册",
+    "summary": "DEMO 加退选 C 阶段 12 月 8 日 10:00 截止，逾期不受理，并附更新教学计划。",
+    "action": "如需调课，12月8日10:00 前完成加退选",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-08 10:00",
+      "raw": "Add-Drop closes at 10:00 on 8 December 2026"
+     }
+    ],
+    "course_code": "",
+    "org": "Demo Programme Office",
+    "role": "",
+    "channel": "Demo Portal",
+    "link": ""
+   }
+  },
+  "demo-18": {
+   "signature": "e532e0ad8b59c9cc63b391da023e19ab9d44b42e1de9eb2fb737c902c22e869e",
+   "result": {
+    "id": "demo-18",
+    "category": "admin",
+    "importance": 4,
+    "kind": "照片采集",
+    "summary": "请于 12 月 8 日前预约现场照片采集，用于校园人脸识别门禁。",
+    "action": "12月8日前预约校园卡照片采集",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-08 23:59",
+      "raw": "book by 8 December 2026"
+     }
+    ],
+    "course_code": "",
+    "org": "Demo Registry",
+    "role": "",
+    "channel": "",
+    "link": ""
+   }
+  },
+  "demo-19": {
+   "signature": "7890c0d6e527a8ee47b43e4df45ae57031353526b4d9c9b6c7d3ca6e78b16085",
+   "result": {
+    "id": "demo-19",
+    "category": "course",
+    "importance": 4,
+    "kind": "分组通知",
+    "summary": "DEMO201 小组作业说明已上传，须于 12 月 7 日前完成分组。",
+    "action": "确认 DEMO201 小组成员并在 DemoLMS 登记",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-07 23:59",
+      "raw": "form your group by 7 December 2026"
+     }
+    ],
+    "course_code": "DEMO201",
+    "org": "",
+    "role": "",
+    "channel": "DemoLMS",
+    "link": ""
+   }
+  },
+  "demo-20": {
+   "signature": "0f4821d68d00b27212d626db39fe224ea690b67d319de017b00dc97651f462a1",
+   "result": {
+    "id": "demo-20",
+    "category": "course",
+    "importance": 4,
+    "kind": "课程通知",
+    "summary": "DEMO102 开课：12 月 2 日起周三、周六 14:00–17:00，教室 ATC-B4；课前请阅读 Case 1。",
+    "action": "课前阅读 Case 1",
+    "action_required": false,
+    "deadlines": [],
+    "course_code": "DEMO102",
+    "org": "Demo School",
+    "role": "",
+    "channel": "DemoLMS",
+    "link": ""
+   }
+  },
+  "demo-21": {
+   "signature": "f7ff4f8f44b9442303b560c017de824f74e7c74282f19b2f6c8e459a75a9c0ad",
+   "result": {
+    "id": "demo-21",
+    "category": "event",
+    "importance": 4,
+    "kind": "讲座",
+    "summary": "12 月 9 日 19:00 DemoMeet 线上讲座：AI 对未来工作的影响，需提前报名。",
+    "action": "报名参加 AI 与未来工作线上讲座",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-09 12:00",
+      "raw": "register by 12:00 noon, 9 December 2026"
+     }
+    ],
+    "course_code": "",
+    "org": "Demo Enrichment",
+    "role": "",
+    "channel": "DemoMeet",
+    "link": ""
+   }
+  },
+  "demo-22": {
+   "signature": "7a3672469f3e2688d6112e2f67b1d676c08f3e705e53bbeccd88d92bc162e61d",
+   "result": {
+    "id": "demo-22",
+    "category": "event",
+    "importance": 3,
+    "kind": "活动报名",
+    "summary": "12 月 20 日校园冬季音乐会开放订票，12 月 17 日 23:59 截止。",
+    "action": "12月17日前预订冬季音乐会门票",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-17 23:59",
+      "raw": "booking closes 17 December 2026, 23:59"
+     }
+    ],
+    "course_code": "",
+    "org": "Demo Arts",
+    "role": "",
+    "channel": "",
+    "link": ""
+   }
+  },
+  "demo-23": {
+   "signature": "275b031f81dead3fe40a14a4ef525563234a01427e0632bd19076a0afb971394",
+   "result": {
+    "id": "demo-23",
+    "category": "event",
+    "importance": 4,
+    "kind": "讲座",
+    "summary": "12 月 18 日 18:30 创业校友炉边谈话，12 月 15 日 18:00 报名截止。",
+    "action": "12月15日前报名炉边谈话",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-15 18:00",
+      "raw": "register by 18:00, 15 December 2026"
+     }
+    ],
+    "course_code": "",
+    "org": "Demo Entrepreneurship Centre",
+    "role": "",
+    "channel": "",
+    "link": ""
+   }
+  },
+  "demo-24": {
+   "signature": "b0d68c63d709f594ed389087bea9bd70d830ed265e48fa01a8bd83d7c34311c8",
+   "result": {
+    "id": "demo-24",
+    "category": "admin",
+    "importance": 5,
+    "kind": "签证提醒",
+    "summary": "学生签证到期提醒：请在 12 月 31 日前向入境处提交续签申请，并上传回执。",
+    "action": "12月31日前提交签证续签申请并上传回执",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-31",
+      "raw": "submit before 31 December 2026"
+     }
+    ],
+    "course_code": "",
+    "org": "Demo Registry",
+    "role": "",
+    "channel": "Demo Portal",
+    "link": ""
+   }
+  },
+  "demo-25": {
+   "signature": "163806f156f688b5f98f3820b294667a4a4b87dee4fd4444358baa6621621cea",
+   "result": {
+    "id": "demo-25",
+    "category": "noise",
+    "importance": 1,
+    "kind": "订阅通知",
+    "summary": "校园书店已寄出你订购的教材，预计 2–3 个工作日送达。",
+    "action": "",
+    "action_required": false,
+    "deadlines": [],
+    "course_code": "",
+    "org": "",
+    "role": "",
+    "channel": "",
+    "link": ""
+   }
+  },
+  "demo-26": {
+   "signature": "1a5808a4aed79f033dc2cf4b0f9e0c8c66db15b9c5e6b65e9c0be55240b4eeb0",
+   "result": {
+    "id": "demo-26",
+    "category": "course",
+    "importance": 3,
+    "kind": "课程评价",
+    "summary": "期末课程评价已开放，请于 12 月 19 日 23:59 前完成。",
+    "action": "12月19日前完成课程评价",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-12-19 23:59",
+      "raw": "evaluation closes on 19 December 2026"
+     }
+    ],
+    "course_code": "",
+    "org": "",
+    "role": "",
+    "channel": "DemoLMS",
+    "link": ""
+   }
+  },
+  "demo-27": {
+   "signature": "0faaf518894030c11ee14e8c79afd0de3a938b8dc72fbd24d8cf5285f65045fa",
+   "result": {
+    "id": "demo-27",
+    "category": "personal",
+    "importance": 2,
+    "kind": "感谢",
+    "summary": "同学 Xiaoming 感谢你帮忙填写课程问卷，无需回复。",
+    "action": "",
+    "action_required": false,
+    "deadlines": [],
+    "course_code": "",
+    "org": "",
+    "role": "",
+    "channel": "",
+    "link": ""
+   }
+  },
+  "demo-28": {
+   "signature": "7185753d903b0bf2a286c83eb951ecebd7a31ec72ce4c6e0dc9f4a1897ae42d6",
+   "result": {
+    "id": "demo-28",
+    "category": "noise",
+    "importance": 1,
+    "kind": "周报",
+    "summary": "学生事务处第 12 周周报：宿舍活动、体育课程报名与心理健康支持。",
+    "action": "",
+    "action_required": false,
+    "deadlines": [],
+    "course_code": "",
+    "org": "",
+    "role": "",
+    "channel": "",
+    "link": ""
+   }
+  },
+  "demo-29": {
+   "signature": "a5feadf2829b9c6a7d0cff40f64b848921398b04b774e888390370bef20e83dc",
+   "result": {
+    "id": "demo-29",
+    "category": "admin",
+    "importance": 4,
+    "kind": "项目申请",
+    "summary": "院长荣誉名单 2026–27 开放申请，已于 10 月 8 日截止。",
+    "action": "查看申请资格与材料要求",
+    "action_required": true,
+    "deadlines": [
+     {
+      "date": "2026-10-08 12:00",
+      "raw": "applications close at 12:00 noon on 8 October 2026"
+     }
+    ],
+    "course_code": "",
+    "org": "Demo Programme Office",
+    "role": "",
+    "channel": "Email",
+    "link": ""
+   }
+  },
+  "demo-30": {
+   "signature": "b44fbabe3433ae6a6c381e6e9a5882140e4246b1d81360dfd294c4413dd5ab6d",
+   "result": {
+    "id": "demo-30",
+    "category": "noise",
+    "importance": 2,
+    "kind": "校园服务",
+    "summary": "图书馆新学期指南：开馆时间、讨论室预约与数据库使用说明。",
+    "action": "",
+    "action_required": false,
+    "deadlines": [],
+    "course_code": "",
+    "org": "",
+    "role": "",
+    "channel": "",
+    "link": ""
+   }
+  },
+  "demo-31": {
+   "signature": "23945b3d73bddf3c3a66dcf88fa2d4f017b67970c88b5a1d78506649cd0192ef",
+   "result": {
+    "id": "demo-31",
+    "category": "course",
+    "importance": 3,
+    "kind": "课前问卷",
+    "summary": "DEMO102 课前问卷（约 5 分钟）请在下次课前完成，用于课堂分组讨论。",
+    "action": "下次上课前完成 DEMO102 课前问卷",
+    "action_required": true,
+    "deadlines": [],
+    "course_code": "DEMO102",
+    "org": "Demo School",
+    "role": "",
+    "channel": "DemoLMS",
+    "link": ""
+   }
+  }
+ },
+ "overviews": {
+  "daily": {
+   "signature": "demo",
+   "headline": "两项今天截止，出勤警告待核实",
+   "overview": "今天最要紧的是 23:59 前投出 Acme Demo Retail 市场实习简历，以及 12:00 前在 Demo Portal 报名 Example Logistics 企业参访；另外，DEMO101 的出勤警告请尽快联系课程办公室核实。",
+   "generatedAt": 818677800.0
+  },
+  "weekly": {
+   "signature": "demo",
+   "headline": "先清今天的两项截止，再安排本周课程任务",
+   "overview": "今天 23:59 前投递 Acme Demo Retail 市场实习，12:00 前报名 Example Logistics 参访；本周还有 DEMO102 Case 2 小组分享（12 月 16 日）与 Capstone 说明会报名。DEMO101 的出勤警告尚未处理，建议优先核实。",
+   "generatedAt": 818677800.0
+  }
+ }
+}

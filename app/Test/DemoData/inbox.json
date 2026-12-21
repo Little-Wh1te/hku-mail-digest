@@ -1,0 +1,808 @@
+[
+ {
+  "Id": "demo-01",
+  "Subject": "DEMO101_2B_2026 — Final report & presentation",
+  "From": {
+   "EmailAddress": {
+    "Name": "Teacher Zhang (via DemoLMS)",
+    "Address": "no-reply@moodle.example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-11T16:40:00+08:00",
+  "BodyPreview": "Dear students,  A reminder that the final group report and the presentation slides for DEMO101 must be uploaded to DemoLMS by 8 January 2027, 23:59. O",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-01",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-01"
+ },
+ {
+  "Id": "demo-02",
+  "Subject": "Campus Shuttle Bus for Masters Students (14–20 Dec 2026)",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Programme Office",
+    "Address": "programme.office@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-11T15:21:00+08:00",
+  "BodyPreview": "The free shuttle service for Masters students will run from 14 to 20 December 2026 between Kowloon Tong and the Cyberport campus. Please present your ",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-02",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-02"
+ },
+ {
+  "Id": "demo-03",
+  "Subject": "IMPORTANT: Election of Postgraduate Student Representative – Election Meeting",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo General Office",
+    "Address": "general.office@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-11T14:10:00+08:00",
+  "BodyPreview": "An election meeting for the Postgraduate Student Representative will be held online at 15:30 on 18 December 2026. Students who wish to attend should r",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-03",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-03"
+ },
+ {
+  "Id": "demo-04",
+  "Subject": "Campus Weekly Events Digest (11 Dec 2026)",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Events",
+    "Address": "events-digest@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-11T13:39:00+08:00",
+  "BodyPreview": "Here is this week's round-up of campus activities: the Winter Concert, an archery taster class and the weekend makers' market. Scroll down for registr",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-04",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-04"
+ },
+ {
+  "Id": "demo-05",
+  "Subject": "Register Now | Company Visit – Example Logistics (8 Jan 2027)",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Career Centre",
+    "Address": "career@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-11T13:22:00+08:00",
+  "BodyPreview": "We are organising a company visit to the Example Logistics headquarters in Hong Kong on 8 January 2027, 14:00–17:00. Registration closes at 12:00 noon",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-05",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-05"
+ },
+ {
+  "Id": "demo-06",
+  "Subject": "[DEMO102_2B_2026] Case 2 and 3",
+  "From": {
+   "EmailAddress": {
+    "Name": "Lihua (via DemoLMS)",
+    "Address": "no-reply@moodle.example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-11T13:05:00+08:00",
+  "BodyPreview": "Hi all,  Case 2 and Case 3 are now on DemoLMS. Each team is expected to give a short sharing in class on Wednesday, 16 December, and there will be an ",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-06",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-06"
+ },
+ {
+  "Id": "demo-07",
+  "Subject": "New Marketing Internship Opportunity – Acme Demo Retail (Jan–Jun 2027)",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Programme Office",
+    "Address": "programme.office@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-11T11:05:00+08:00",
+  "BodyPreview": "Acme Demo Retail is offering a six-month marketing internship from January to June 2027. Interested students should send a CV to careers@example.edu b",
+  "HasAttachments": false,
+  "IsRead": false,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-07",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-07"
+ },
+ {
+  "Id": "demo-08",
+  "Subject": "Assignment submission confirmation – Lecture 3 Classwork",
+  "From": {
+   "EmailAddress": {
+    "Name": "DemoLMS",
+    "Address": "no-reply@moodle.example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-11T09:30:00+08:00",
+  "BodyPreview": "This is a confirmation that you have submitted DEMO102 Lecture 3 Classwork (3 takeaways) on 11 December 2026, 09:29. No further action is needed.",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-08",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-08"
+ },
+ {
+  "Id": "demo-09",
+  "Subject": "Register Now: Project-Based Capstone Briefing Session 2026-27",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Programme Office",
+    "Address": "programme.office@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-10T16:20:00+08:00",
+  "BodyPreview": "The Project-Based Capstone briefing will be held online at 15:00 on 12 December 2026. Please register by 15:00 on 12 December 2026. The briefing cover",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-09",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-09"
+ },
+ {
+  "Id": "demo-10",
+  "Subject": "Your Semester 2 invoice is ready",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Finance Office",
+    "Address": "finance@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-10T10:15:00+08:00",
+  "BodyPreview": "Your invoice for Semester 2 is now available on the Demo Portal. The amount due is HK$42,000 and must be paid by 22 December 2026. A late payment fee ",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-10",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-10"
+ },
+ {
+  "Id": "demo-11",
+  "Subject": "DEMO101_2B_2026: Team list & group assignment",
+  "From": {
+   "EmailAddress": {
+    "Name": "Teacher Zhang (via DemoLMS)",
+    "Address": "no-reply@moodle.example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-10T09:05:00+08:00",
+  "BodyPreview": "Dear all,  The team list is now published on DemoLMS. Case 2 is due on 21 December 2026, Case 3 on 7 January 2027, and Case 4 on 14 January 2027. Each",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-11",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-11"
+ },
+ {
+  "Id": "demo-12",
+  "Subject": "[1st Attendance Warning] DEMO101 – Student Demo",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Course Office",
+    "Address": "bscourse@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-10T08:30:00+08:00",
+  "BodyPreview": "Our records show that you have missed 2 sessions of DEMO101. According to the course attendance policy, students who miss more than 3 sessions will fa",
+  "HasAttachments": false,
+  "IsRead": false,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-12",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-12"
+ },
+ {
+  "Id": "demo-13",
+  "Subject": "Re: Group project catch-up",
+  "From": {
+   "EmailAddress": {
+    "Name": "Lihua",
+    "Address": "mia.lee@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-10T20:10:00+08:00",
+  "BodyPreview": "Hey! Could we do a quick call on Friday at 8 pm to split the slides for our group presentation? Let me know if that works for you.  Lihua",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-13",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-13"
+ },
+ {
+  "Id": "demo-14",
+  "Subject": "New Marketing Internship – Sample Agency",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Programme Office",
+    "Address": "programme.office@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-09T17:45:00+08:00",
+  "BodyPreview": "Sample Agency is hiring a marketing intern for January to June 2027. Applications close on 15 December 2026, 23:59. Please send your CV and a short co",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-14",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-14"
+ },
+ {
+  "Id": "demo-15",
+  "Subject": "[Career Workshop] Mandatory Session: Case Interview Bootcamp",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Career Centre",
+    "Address": "career@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-09T11:30:00+08:00",
+  "BodyPreview": "A reminder that the Case Interview Bootcamp is a mandatory session for students who have registered. Registration closes at 18:00 on 9 December 2026. ",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-15",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-15"
+ },
+ {
+  "Id": "demo-16",
+  "Subject": "[CDT Event] Register Now | Shenzhen Demo Trek (8 December 2026)",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Career Centre",
+    "Address": "career@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-09T09:20:00+08:00",
+  "BodyPreview": "Join our Shenzhen Demo Trek on 8 December 2026. The coach departs at 08:10 from the campus. Please register as soon as possible and confirm your atten",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-16",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-16"
+ },
+ {
+  "Id": "demo-17",
+  "Subject": "REMINDER: DEMO Add-Drop Period C & Updated Teaching Plan",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Programme Office",
+    "Address": "programme.office@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-08T16:00:00+08:00",
+  "BodyPreview": "A reminder that Add-Drop Period C closes at 10:00 on 8 December 2026. Late requests will not be accepted. Please check the updated teaching plan attac",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-17",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-17"
+ },
+ {
+  "Id": "demo-18",
+  "Subject": "Important: Schedule Your Photo Session for Face Recognition",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Registry",
+    "Address": "registry@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-08T14:30:00+08:00",
+  "BodyPreview": "All new students are required to book a photo session for the campus face-recognition access card. Bookings close on 8 December 2026.  Demo Registry",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-18",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-18"
+ },
+ {
+  "Id": "demo-19",
+  "Subject": "DEMO201 Digital Marketing – Group project briefing",
+  "From": {
+   "EmailAddress": {
+    "Name": "Teacher Wang",
+    "Address": "carol.chen@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-07T10:00:00+08:00",
+  "BodyPreview": "Hi everyone,  Please form your group for the DEMO201 group project by 7 December 2026 and register it on DemoLMS. The project brief is now available i",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-19",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-19"
+ },
+ {
+  "Id": "demo-20",
+  "Subject": "Welcome to DEMO102 Service Management",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Course Office",
+    "Address": "course.office@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-05T12:10:00+08:00",
+  "BodyPreview": "Welcome to DEMO102 Service Management. Classes run on Wednesdays and Saturdays from 2 December 2026, 14:00–17:00, in room ATC-B4. Please read Case 1 b",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-20",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-20"
+ },
+ {
+  "Id": "demo-21",
+  "Subject": "Enrich@Demo: AI & the Future of Work – Online Talk",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Enrichment",
+    "Address": "enrich@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-04T18:00:00+08:00",
+  "BodyPreview": "Join our online talk on 9 December 2026 at 19:00 via DemoMeet to discuss how AI is reshaping the future of work. Please register by 12:00 noon on 9 De",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-21",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-21"
+ },
+ {
+  "Id": "demo-22",
+  "Subject": "Winter Concert 2026 – Ticket Booking",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Arts",
+    "Address": "arts@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-03T11:00:00+08:00",
+  "BodyPreview": "The annual Winter Concert will take place on 20 December 2026 in the Grand Hall. Ticket booking closes on 17 December 2026, 23:59.  Demo Arts",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-22",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-22"
+ },
+ {
+  "Id": "demo-23",
+  "Subject": "Fireside Chat with Startup Founders",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Entrepreneurship Centre",
+    "Address": "ec@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-02T15:00:00+08:00",
+  "BodyPreview": "Hear from three alumni founders about their first year of building a company. 18 December 2026, 18:30, at the Innovation Hub. Please register by 18:00",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-23",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-23"
+ },
+ {
+  "Id": "demo-24",
+  "Subject": "Important reminder: Student Visa Renewal",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Registry",
+    "Address": "registry@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-01T09:00:00+08:00",
+  "BodyPreview": "Your student visa expires soon. Please submit the renewal application to the Immigration Department and upload the acknowledgement slip to the Demo Po",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-24",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-24"
+ },
+ {
+  "Id": "demo-25",
+  "Subject": "Your order has shipped",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Bookstore",
+    "Address": "bookstore@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-11-30T08:00:00+08:00",
+  "BodyPreview": "Your order #A1029 has been shipped and should arrive within 2–3 working days. You can track it from your account page.",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-25",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-25"
+ },
+ {
+  "Id": "demo-26",
+  "Subject": "Reminder: Complete your course evaluation",
+  "From": {
+   "EmailAddress": {
+    "Name": "DemoLMS",
+    "Address": "no-reply@moodle.example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-11-29T10:30:00+08:00",
+  "BodyPreview": "The end-of-term course evaluation is now open. Please complete it by 19 December 2026, 23:59. Your feedback is anonymous.  DemoLMS",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-26",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-26"
+ },
+ {
+  "Id": "demo-27",
+  "Subject": "Thanks for helping with our survey!",
+  "From": {
+   "EmailAddress": {
+    "Name": "Xiaoming",
+    "Address": "sam.wong@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-11-28T19:00:00+08:00",
+  "BodyPreview": "Thank you so much for filling in our course survey — it really helped. No reply needed.  Xiaoming",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-27",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-27"
+ },
+ {
+  "Id": "demo-28",
+  "Subject": "Weekly Notice from Demo Student Affairs (Week 12)",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Student Affairs",
+    "Address": "sa-news@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-11-27T11:00:00+08:00",
+  "BodyPreview": "This week: hall activities, sports course registration and mental-health support sessions. See the full notice for times and links.",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-28",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-28"
+ },
+ {
+  "Id": "demo-29",
+  "Subject": "Call for Applications: Dean's List 2026-27",
+  "From": {
+   "EmailAddress": {
+    "Name": "Demo Programme Office",
+    "Address": "programme.office@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-11-26T14:25:00+08:00",
+  "BodyPreview": "Applications for the Dean's List 2026-27 are now open. Applications closed at 12:00 noon on 8 October 2026.  Demo Programme Office",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-29",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-29"
+ },
+ {
+  "Id": "demo-30",
+  "Subject": "Library & Learning Commons – New Semester Guide",
+  "From": {
+   "EmailAddress": {
+    "Name": "Library",
+    "Address": "library@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-11-25T09:00:00+08:00",
+  "BodyPreview": "Opening hours, discussion room booking and database access for the new semester are summarised in this guide.",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-30",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-30"
+ },
+ {
+  "Id": "demo-31",
+  "Subject": "DEMO102 – Pre-class survey (5 minutes)",
+  "From": {
+   "EmailAddress": {
+    "Name": "Teacher Li",
+    "Address": "priya.nair@example.edu"
+   }
+  },
+  "ToRecipients": [
+   {
+    "EmailAddress": {
+     "Name": "Demo Student",
+     "Address": "demo.student@example.edu"
+    }
+   }
+  ],
+  "CcRecipients": [],
+  "ReceivedDateTime": "2026-12-08T18:00:00+08:00",
+  "BodyPreview": "Dear students,  Please complete the short pre-class survey before our next session. It takes about 5 minutes and will be used to organise the group di",
+  "HasAttachments": false,
+  "IsRead": true,
+  "Importance": "normal",
+  "ConversationId": "conv-demo-31",
+  "WebLink": "https://outlook.example.edu/owa/?ItemID=demo-31"
+ }
+]
