@@ -83,6 +83,15 @@ final class MailStore: ObservableObject {
     private var llmCache: LLMCacheFile
     private var demoMode = false
 
+    /// 本地规则分析的结果缓存。规则分析一次全量约 4 秒，是设置页/分析进度卡顿的根源；
+    /// 用 (邮件签名 + 当天日期) 做键，输入配置、AI 进度刷新时直接复用。
+    private struct RuleCacheEntry {
+        let signature: String
+        let day: String
+        let analysis: MailAnalysis
+    }
+    private var ruleAnalysisCache: [String: RuleCacheEntry] = [:]
+
     init() {
         let d = UserDefaults.standard
         refreshMinutes = d.object(forKey: "refreshMinutes") as? Int ?? 30
@@ -90,6 +99,7 @@ final class MailStore: ObservableObject {
         lookbackDays = d.object(forKey: "lookbackDays") as? Int ?? 120
         let cfg = LLMConfig.load()
         llmConfig = cfg
+        cfg.save()   // 归一化后的配置（如旧版 HKU URL）立即写回，避免下次启动重复迁移
         llmEnabled = cfg.enabled
         llmPreset = cfg.preset
         llmBaseURL = cfg.baseURL
@@ -249,12 +259,19 @@ final class MailStore: ObservableObject {
     }
 
     private func composeAnalysis(for mail: MailItem, now: Date) -> MailAnalysis {
+        let sig = LLMService.signature(for: mail)
         if llmConfig.active, (demoMode || cacheMatchesConfig),
            let entry = llmCache.entries[mail.id],
-           entry.signature == LLMService.signature(for: mail) {
+           entry.signature == sig {
             return Classifier.analysis(from: mail, result: entry.result, now: now)
         }
-        return Classifier.analyze(mail, now: now)
+        let day = DigestBuilder.dayKey(now)
+        if let c = ruleAnalysisCache[mail.id], c.signature == sig, c.day == day {
+            return c.analysis
+        }
+        let a = Classifier.analyze(mail, now: now)
+        ruleAnalysisCache[mail.id] = RuleCacheEntry(signature: sig, day: day, analysis: a)
+        return a
     }
 
     private func recomputeAnalyses(now: Date = Date()) {
@@ -297,6 +314,8 @@ final class MailStore: ObservableObject {
     // MARK: 大模型设置
 
     func applyLLMConfig() {
+        let old = llmConfig
+        let oldCacheMatches = cacheMatchesConfig
         let cfg = LLMConfig(enabled: llmEnabled, preset: llmPreset,
                             baseURL: llmBaseURL.trimmingCharacters(in: .whitespacesAndNewlines),
                             model: llmModel.trimmingCharacters(in: .whitespacesAndNewlines),
@@ -310,10 +329,23 @@ final class MailStore: ObservableObject {
         llmTask = nil
         aiError = nil
         updateAIStateForConfig()
-        let now = Date()
-        recomputeAnalyses(now: now)
-        rebuild(now: now)
-        if cfg.active, phase == .ready, bodyProgress == nil {
+
+        // 只有会影响「邮件分析结果」的配置变化才重算（启用状态、模型、端点、缓存匹配性）。
+        // 只改 API Key 之类的操作不再触发 895 封全量重算，也不会重新发起分析。
+        let analysisConfigChanged = old.active != cfg.active
+            || old.model != cfg.model
+            || old.endpointString != cfg.endpointString
+            || oldCacheMatches != cacheMatchesConfig
+        if analysisConfigChanged, phase == .ready {
+            let t = Date()
+            recomputeAnalyses(now: t)
+            rebuild(now: t)
+        }
+        // 之前失败过 / 刚补上 Key / 换了模型 → 自动重新分析；已成功则仅改 Key 不打扰
+        var needsRun = analysisConfigChanged
+        if case .failed = aiState { needsRun = true }
+        if aiState == .idle || aiState == .needsKey { needsRun = true }
+        if cfg.active, phase == .ready, bodyProgress == nil, needsRun {
             scheduleAIAnalysis()
         }
     }
@@ -399,27 +431,49 @@ final class MailStore: ObservableObject {
                 Array(pending[$0..<min($0 + 8, pending.count)])
             }
 
-            for chunk in chunks {
-                if Task.isCancelled { return }
-                let outcome = await service.analyzeRobust(chunk, me: me, today: now)
-                for (id, res) in outcome.results {
-                    if let mail = mails.first(where: { $0.id == id }) {
-                        llmCache.entries[id] = LLMCacheEntry(signature: LLMService.signature(for: mail), result: res)
+            // 4 路并发（与开发时的全量验证一致；HKU 网关限速 60 次/分钟，这个节奏约 25–40 次/分钟）
+            let maxConcurrent = 4
+            await withTaskGroup(of: (Int, LLMChunkOutcome).self) { group in
+                var next = 0
+                while next < chunks.count && next < maxConcurrent {
+                    let idx = next
+                    let chunk = chunks[idx]
+                    group.addTask { (idx, await service.analyzeRobust(chunk, me: me, today: now)) }
+                    next += 1
+                }
+                while let (i, outcome) = await group.next() {
+                    if Task.isCancelled {
+                        group.cancelAll()
+                        break
+                    }
+                    let chunk = chunks[i]
+                    for (id, res) in outcome.results {
+                        if let mail = mails.first(where: { $0.id == id }) {
+                            llmCache.entries[id] = LLMCacheEntry(signature: LLMService.signature(for: mail), result: res)
+                        }
+                    }
+                    done += chunk.count
+                    if let msg = outcome.errorMessage, !msg.isEmpty {
+                        aiError = msg
+                    }
+                    if outcome.fatal {
+                        lastFatal = outcome.errorMessage ?? "大模型调用失败"
+                        group.cancelAll()
+                        break
+                    }
+                    aiState = .running(done: done, total: total)
+                    let t = Date()
+                    recomputeAnalyses(now: t)
+                    rebuild(now: t)
+                    if next < chunks.count {
+                        let idx = next
+                        let nextChunk = chunks[idx]
+                        group.addTask { (idx, await service.analyzeRobust(nextChunk, me: me, today: now)) }
+                        next += 1
                     }
                 }
-                done += chunk.count
-                if let msg = outcome.errorMessage, !msg.isEmpty {
-                    aiError = msg
-                }
-                if outcome.fatal {
-                    lastFatal = outcome.errorMessage ?? "大模型调用失败"
-                    break
-                }
-                aiState = .running(done: done, total: total)
-                let t = Date()
-                recomputeAnalyses(now: t)
-                rebuild(now: t)
             }
+            if Task.isCancelled { return }
 
             // 清理已不存在的邮件与失效签名的缓存
             pruneLLMCache()

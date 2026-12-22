@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 APP_NAME="HKU 邮件摘要"
 BUNDLE="build/${APP_NAME}.app"
 BIN="$BUNDLE/Contents/MacOS/HKUMailDigest"
-VERSION="2.0"
+VERSION="2.1"
 
 SDK=$(xcrun --show-sdk-path)
 COMMON=(-O -module-cache-path .cache -parse-as-library -sdk "$SDK" -target macos13.0

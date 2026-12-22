@@ -24,12 +24,29 @@ struct LLMPreset: Identifiable {
     let detail: String
     let baseURL: String
     let model: String
+    var models: [String] = []
+
+    /// HKU 校内服务清单来自 developer.hku.hk（ITS developer portal）的
+    /// 「Microsoft Foundry DeepSeek Service API (Students)」/「Azure OpenAI Service API (Students)」
+    static let hkuDeepSeekModels = [
+        "DeepSeek-V4.1-Flash-1017", "DeepSeek-V4-Flash", "DeepSeek-V4-Pro",
+        "DeepSeek-V3.2", "Kimi-K3.1-Pro"
+    ]
+    static let hkuAzureModels = [
+        "gpt-4.1-nano", "gpt-4.1-mini", "gpt-4.1", "gpt-5-nano", "gpt-5-mini",
+        "gpt-5-chat", "gpt-5.1", "gpt-5.4", "gpt-5.5", "o4-mini",
+        "gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra"
+    ]
 
     static let all: [LLMPreset] = [
-        LLMPreset(id: "hku", title: "HKU GenAI（校内）",
-                  detail: "用 HKU 学生账号额度，无需另买 Key，需校内网络或 VPN",
+        LLMPreset(id: "hku", title: "HKU DeepSeek（校内）",
+                  detail: "Foundry · 学生额度 · 60 次/分钟",
                   baseURL: "https://api.hku.hk/foundry/student/models",
-                  model: "DeepSeek-V4.1-Flash-1017"),
+                  model: "DeepSeek-V4.1-Flash-1017", models: hkuDeepSeekModels),
+        LLMPreset(id: "hku-azure", title: "HKU OpenAI（校内）",
+                  detail: "Azure OpenAI · 学生额度 · 60 次/分钟",
+                  baseURL: "https://api.hku.hk/openai/student/v1",
+                  model: "gpt-4.1-nano", models: hkuAzureModels),
         LLMPreset(id: "deepseek", title: "DeepSeek 官方",
                   detail: "api.deepseek.com · 按量付费",
                   baseURL: "https://api.deepseek.com", model: "deepseek-chat"),
@@ -51,27 +68,84 @@ struct LLMConfig: Codable, Equatable {
     var model: String = "DeepSeek-V4.1-Flash-1017"
     var apiKey: String = ""
 
+    /// Azure 部署式地址（模型在 URL 路径里）：.../deployments/{deployment-id}/chat/completions?api-version=...
+    var isDeploymentURL: Bool { baseURL.lowercased().contains("/deployments/") }
+
+    /// 请求里实际使用的模型名：手填的 model 优先；部署式地址则从 URL 里取 deployment-id
+    var effectiveModel: String {
+        let m = model.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !m.isEmpty { return m }
+        if isDeploymentURL, let id = LLMConfig.deploymentID(from: baseURL) { return id }
+        return ""
+    }
+
     var isConfigured: Bool {
         !apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             && !baseURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            && !model.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !effectiveModel.isEmpty
     }
 
     var active: Bool { enabled && isConfigured }
 
+    /// 支持四种写法：纯 Base URL、以 /chat/completions 结尾、带 query 的完整 URL（Azure 部署式）、
+    /// 以及 .../v1 形式（自动补 /chat/completions）。带 query 的地址原样使用，不再乱拼。
     var endpointString: String {
         var s = baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !s.isEmpty else { return s }
+        if s.contains("?") { return s }
         while s.hasSuffix("/") { s.removeLast() }
-        if !s.hasSuffix("/chat/completions") { s += "/chat/completions" }
-        return s
+        if s.hasSuffix("/chat/completions") { return s }
+        return s + "/chat/completions"
     }
 
-    /// "HKU GenAI" 预设走 `api-key` 头，其余走 `Authorization: Bearer`
-    var usesApiKeyHeader: Bool { preset == "hku" }
+    /// HKU 的 API 网关（Azure API Management）用 `api-key` 头；其他 OpenAI 兼容服务走 `Authorization: Bearer`
+    var usesApiKeyHeader: Bool {
+        if preset == "hku" || preset == "hku-azure" { return true }
+        if let host = URL(string: baseURL.trimmingCharacters(in: .whitespacesAndNewlines))?.host?.lowercased(),
+           host == "api.hku.hk" { return true }
+        return false
+    }
 
     var modelLabel: String {
         if let p = LLMPreset.find(preset), p.id != "custom" { return p.title }
         return "自定义服务"
+    }
+
+    static func deploymentID(from url: String) -> String? {
+        guard let r = url.range(of: "/deployments/") else { return nil }
+        let rest = url[r.upperBound...]
+        let id = rest.prefix { $0 != "/" && $0 != "?" }
+        return id.isEmpty ? nil : String(id)
+    }
+
+    /// 兼容旧配置 / 手动粘贴的完整 URL：把 HKU 两种 API 归一到当前可用的接口与模型。
+    /// - 旧版 preset == "hku" 但 baseURL 是 OpenAI(Azure) 的地址 → 自动识别为 hku-azure
+    /// - Azure 部署式 URL（.../deployments/gpt-6-luna/chat/completions?...）→ 统一改为 V1 接口；
+    ///   模型留空时用文档默认的 gpt-4.1-nano（实测 gpt-6-luna 等新模型在当前网关会 500）
+    static func normalized(_ input: LLMConfig) -> LLMConfig {
+        var c = input
+        let base = c.baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        let lower = base.lowercased()
+        if c.preset == "hku", lower.contains("api.hku.hk/openai/student") {
+            c.preset = "hku-azure"
+        }
+        if c.preset == "hku-azure" {
+            if base.isEmpty || lower.contains("api.hku.hk") {
+                c.baseURL = "https://api.hku.hk/openai/student/v1"
+            }
+            if c.model.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                c.model = "gpt-4.1-nano"
+            }
+        }
+        if c.preset == "hku" {
+            if base.isEmpty || lower.contains("api.hku.hk") {
+                c.baseURL = "https://api.hku.hk/foundry/student/models"
+            }
+            if c.model.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                c.model = "DeepSeek-V4.1-Flash-1017"
+            }
+        }
+        return c
     }
 
     static func load() -> LLMConfig {
@@ -79,7 +153,7 @@ struct LLMConfig: Codable, Equatable {
               let cfg = try? JSONDecoder().decode(LLMConfig.self, from: data) else {
             return LLMConfig()
         }
-        return cfg
+        return LLMConfig.normalized(cfg)
     }
 
     func save() {
@@ -331,26 +405,29 @@ final class LLMService: @unchecked Sendable {
         guard !key.isEmpty else { throw LLMError(message: "尚未填写 API Key", fatal: true) }
 
         var payload: [String: Any] = [
-            "model": config.model,
             "messages": messages,
             "temperature": temperature,
             "max_tokens": maxTokens,
             "stream": false
         ]
+        // V1 / 大多数 OpenAI 兼容接口需要 model；Azure 部署式 URL 可省略（模型在路径里）
+        let modelName = config.effectiveModel
+        if !modelName.isEmpty { payload["model"] = modelName }
         if jsonMode { payload["response_format"] = ["type": "json_object"] }
         guard let body = try? JSONSerialization.data(withJSONObject: payload) else {
             throw LLMError(message: "无法构造请求体", fatal: true)
         }
 
         var lastError: LLMError?
-        let attempts = allowRetry ? 3 : 1
+        let attempts = allowRetry ? 4 : 1
         for attempt in 0..<attempts {
+            var waitSeconds: Double = attempt == 0 ? 1.2 : 2.8
             var req = URLRequest(url: url)
             req.httpMethod = "POST"
             req.timeoutInterval = 90
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             req.setValue("application/json", forHTTPHeaderField: "Accept")
-            req.setValue("HKUMailDigest/2.0", forHTTPHeaderField: "User-Agent")
+            req.setValue("HKUMailDigest/2.1", forHTTPHeaderField: "User-Agent")
             if config.usesApiKeyHeader {
                 req.setValue(key, forHTTPHeaderField: "api-key")
             } else {
@@ -383,6 +460,9 @@ final class LLMService: @unchecked Sendable {
                 case 404:
                     throw LLMError(message: "接口地址或模型名不正确（HTTP 404）\(tail)", status: 404, fatal: true)
                 case 429:
+                    // 网关限速（HKU 文档：每个模型 60 次/分钟）→ 按 Retry-After 或默认 20 秒等待后重试
+                    let serverWait = http.value(forHTTPHeaderField: "Retry-After").flatMap { Double($0) } ?? 20
+                    waitSeconds = min(max(serverWait, 2), 90)
                     lastError = LLMError(message: "请求过于频繁或额度不足（HTTP 429）\(tail)", status: 429)
                 case 500...599:
                     lastError = LLMError(message: "模型服务暂时不可用（HTTP \(http.statusCode)）\(tail)", status: http.statusCode)
@@ -407,8 +487,7 @@ final class LLMService: @unchecked Sendable {
                 lastError = LLMError(message: "请求失败：\(error.localizedDescription)")
             }
             if attempt < attempts - 1 {
-                let wait = attempt == 0 ? 1.2 : 2.8
-                try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
+                try? await Task.sleep(nanoseconds: UInt64(waitSeconds * 1_000_000_000))
             }
         }
         throw lastError ?? LLMError(message: "请求失败")

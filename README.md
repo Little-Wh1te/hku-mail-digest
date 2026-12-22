@@ -11,7 +11,7 @@
 
 HKU发的邮件又多又杂：调课、作业、宣讲会、签证、缴费、日报周报混在一起。这个 App 的做法是：
 
-- **接入大模型，逐封阅读邮件**（HKU GenAI 校内 / DeepSeek / OpenAI / 任意 OpenAI 兼容服务）：给出 7 类分类、重要度 1–5、具体类型、概括、建议行动与截止时间（带原文依据）；
+- **接入大模型，逐封阅读邮件**（HKU 校内 API：DeepSeek / OpenAI；或 DeepSeek 官方 / OpenAI / 任意 OpenAI 兼容服务）：给出 7 类分类、重要度 1–5、具体类型、概括、建议行动与截止时间（带原文依据）；
 - **首页只回答「今天该做什么」**：AI 每日概览 + 5 个统计 → 需要优先处理 → 过去 24 小时重点 → 分类入口 → AI 每周回顾；
 - **「紧急事务」按截止时间自动分组**：紧急（≤2 天）/ 次紧急（≤7 天）/ 需关注（≤21 天）/ 已过期（近 3 天，放在最后供回顾）；
 - **没配 Key 也能用**：自动回退到本地规则分类器，保证离线/无额度时仍然可用。
@@ -20,6 +20,7 @@ HKU发的邮件又多又杂：调课、作业、宣讲会、签证、缴费、�
 
 ## 目录
 
+- [2.1 修复](#21-修复了什么)
 - [2.0 更新](#20-更新了什么)
 - [大模型接入](#大模型接入)
 - [界面](#界面)
@@ -32,6 +33,16 @@ HKU发的邮件又多又杂：调课、作业、宣讲会、签证、缴费、�
 
 ---
 
+## 2.1 修复了什么
+
+| 问题 | 修复 |
+|---|---|
+| **设置页一操作就转圈**：以前每输入一个字符都会触发全量重算（实测 895 封 × 本地规则 ≈ 4.2 秒）并自动重跑分析 | 输入框改为本地草稿，**停手 0.7 秒后才应用**；只是改 API Key 不再触发重算 / 重跑；给本地规则分析加了缓存（4 秒 → 毫秒级）；AI 分析改为 **4 路并发**，并对 HTTP 429（限速）按 `Retry-After` 等待重试 |
+| **校内 API 连不上**：预设端点/模型不是 portal 上真实可用的，且把带 `?api-version=` 的完整 URL 又拼了一次 `/chat/completions`；模型留空时被当成"未配置" | 按 developer.hku.hk 的说明修正了两个校内预设（见下表）；`endpointString` 不再破坏带 query 的完整 URL；`api-key` 头按主机判断；**模型改为下拉选择**；旧配置自动迁移；新增 **「测试连接」** 按钮 |
+| `gpt-6-luna` 等新模型返回 HTTP 500 | 实测当前网关只有 `gpt-4.1-nano` / `gpt-4.1-mini` / `gpt-4.1` 等旧系列可用；预设默认改为 `gpt-4.1-nano`，旧配置里的 `gpt-6-luna` 自动换成它 |
+
+---
+
 ## 2.0 更新
 
 | | 1.0 | 2.0 |
@@ -41,7 +52,7 @@ HKU发的邮件又多又杂：调课、作业、宣讲会、签证、缴费、�
 | 首页结论 | 规则拼出的日报 / 周报 | **AI 每日概览**（一句话结论 + 摘要）与 **AI 每周回顾** |
 | 分类页 | 按关键词分组 | 每封都有一句话概括 + 标签 + 截止日 + 重要度（1–5 星），可按「全部 / 重要 / 需行动」筛选、切换排序 |
 | 截止时间 | 正则从正文里抓 | 大模型结合语义给出 `deadlines`（日期 + 原文依据），一条邮件可带多个截止时间 |
-| 模型接入 | 无 | HKU GenAI（校内）· DeepSeek 官方 · OpenAI · 自定义 OpenAI 兼容服务，可随时更换 |
+| 模型接入 | 无 | HKU 校内 API（DeepSeek / OpenAI）· DeepSeek 官方 · OpenAI · 自定义 OpenAI 兼容服务，可随时更换 |
 
 ---
 
@@ -53,19 +64,39 @@ HKU发的邮件又多又杂：调课、作业、宣讲会、签证、缴费、�
 
 | 预设 | 端点 | 默认模型 | 说明 |
 |---|---|---|---|
-| **HKU GenAI（校内）** | `https://api.hku.hk/foundry/student/models` | `DeepSeek-V4.1-Flash-1017` | 用 HKU 学生账号在 `api.hku.hk` 申请的 Key；校内网络或 VPN |
+| **HKU DeepSeek（校内）** | `https://api.hku.hk/foundry/student/models` | `DeepSeek-V4.1-Flash-1017` | 「Microsoft Foundry DeepSeek Service API (Students)」；模型可选 `DeepSeek-V4-Flash` / `V4-Pro` / `V3.2` / `Kimi-K3.1-Pro` |
+| **HKU OpenAI（校内）** | `https://api.hku.hk/openai/student/v1` | `gpt-4.1-nano` | 「Azure OpenAI Service API (Students)」；模型可选 `gpt-4.1-mini` / `gpt-4.1` / `o4-mini` / `gpt-5-*` / `gpt-6-*` 等 |
 | DeepSeek 官方 | `https://api.deepseek.com` | `deepseek-chat` | 按量付费 |
 | OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` | 按量付费 |
 | 自定义（OpenAI 兼容） | 自己填 | 自己填 | 任何兼容 `/chat/completions` 的服务（本地 Ollama、通义、Kimi 等） |
 
+### HKU 校内 API 怎么配（以 portal 的 Request 说明为准）
+
+HKU ITS developer portal（`developer.hku.hk` → APIs）给学生提供了两种 Chat Completions API，**都用 `api-key: <你的 Key>` 请求头**（不是 `Authorization: Bearer`），每个模型限速 **60 次/分钟**：
+
+1. **Microsoft Foundry DeepSeek Service API (Students)**
+   - `POST https://api.hku.hk/foundry/student/models/chat/completions`
+   - 请求体：`{ "model": "DeepSeek-V4.1-Flash-1017", "messages": [...] }`
+   - 模型：`DeepSeek-V4.1-Flash-1017`、`DeepSeek-V4-Flash`、`DeepSeek-V4-Pro`、`DeepSeek-V3.2`、`Kimi-K3.1-Pro`
+2. **Azure OpenAI Service API (Students)**
+   - `POST https://api.hku.hk/openai/student/v1/chat/completions`（V1，模型放 body）
+   - 或部署式：`POST https://api.hku.hk/openai/student/deployments/{deployment-id}/chat/completions?api-version=2025-04-01-preview`
+   - 模型：`gpt-4.1-nano`、`gpt-4.1-mini`、`gpt-4.1`、`o4-mini`、`gpt-5-*`、`gpt-6-*` 等（portal 的 Model 列表）
+
+在 App 里：**设置 → 大模型分析 → 选「HKU DeepSeek（校内）」或「HKU OpenAI（校内）」→ 粘贴 Key → 点「测试连接」**。
+旧的/手动粘贴的地址（比如 `.../deployments/gpt-6-luna/chat/completions?api-version=2025-04-01-preview` 且模型留空）会被自动归一化到 V1 接口 + `gpt-4.1-nano`。
+
+> 实测（2026-12-22）：同一个 32 位 Key 对 `DeepSeek-V4.1-Flash-1017`、`gpt-4.1-nano`、`gpt-4.1-mini`、`gpt-4.1` 均返回 200；`gpt-6-luna` / `gpt-5-nano` / `gpt-5-mini` / `gpt-5.1` 当前返回 500（网关未开通），遇到 500 换回 4.1 系列即可。
+
 - 密钥保存在 `~/Library/Application Support/HKUMailDigest/llm-config.json`（权限 600）；换模型 / 换提示词会自动让旧缓存失效并重新分析。
-- **实测**：作者用 HKU GenAI 的 `DeepSeek-V4.1-Flash-1017` 对 895 封真实邮件做过全量分析，**161 秒跑完、失败 0 封**（75 批 × 12 封、4 路并发）。
+- **实测**：作者用 HKU DeepSeek 的 `DeepSeek-V4.1-Flash-1017` 对 895 封真实邮件做过全量分析，**161 秒跑完、失败 0 封**（75 批 × 12 封、4 路并发；App 内为每批 8 封、同样 4 路并发）。
+- 说明：2026-12-22 在 Azure OpenAI `gpt-4.1-nano` 上实测 400 封约 20 分钟（同样 4 路并发，网关侧响应偏慢）；嫌慢可以切到「HKU DeepSeek（校内）」。
 - 截图的数字来自虚构演示数据（31 封，预置了一份演示用 `llm-demo-cache.json`）。
 
 ### 它怎么分析
 
 - **逐封阅读**：每封发给模型的内容 = 发件人、收件人、时间（HKT）、主题、正文前 **1400 字符**（去掉引用签名后的干净文本）。
-- **每批 12 封、4 路并发**：一次请求返回一个 JSON 数组，每封包含：
+- **每批 8 封、4 路并发**：一次请求返回一个 JSON 数组，每封包含：
   `category`（7 类之一）· `importance`（1–5）· `kind`（具体类型，如「作业截止」「考勤警告」「企业参访」）· `summary`（一句话中文概括）· `action`（建议行动）· `action_required` · `deadlines[]`（`date` + `raw` 原文依据）· `org` · `role` · `course_code` · `channel` · `link`。
 - **概览**：日报 / 周报各自根据窗口内的分析结果再生成一段 `headline` + `overview`（如「两项今天截止，出勤警告待核实」）。
 - **失败回退**：没配 Key / 关闭开关 / 网络或额度出错时，会自动用**本地规则**（关键词 + 截止日期解析）得到一份 7 类结果并在首页提示；不会因为模型挂了就什么都看不到。解析不了的批次会拆半重试，漏掉的邮件单独补一次。
@@ -93,12 +124,12 @@ HKU发的邮件又多又杂：调课、作业、宣讲会、签证、缴费、�
 
 ### 下载
 
-到本仓库的 **Releases** 页面下载 2.0 的安装包：
+到本仓库的 **Releases** 页面下载 2.1 的安装包：
 
 | 文件 | 用法 | 适合 |
 |---|---|---|
-| `HKU-Mail-Digest-2.0.dmg` | 双击挂载，把图标拖到旁边的「应用程序」文件夹 | 最常见，推荐 |
-| `HKU-Mail-Digest-2.0.pkg` | 双击 → 一路「继续」→ 安装到 `/Applications` | 想要"正规安装流程"的感觉 |
+| `HKU-Mail-Digest-2.1.dmg` | 双击挂载，把图标拖到旁边的「应用程序」文件夹 | 最常见，推荐 |
+| `HKU-Mail-Digest-2.1.pkg` | 双击 → 一路「继续」→ 安装到 `/Applications` | 想要"正规安装流程"的感觉 |
 
 > 应用是通用二进制（Apple Silicon + Intel），macOS 13.0 以上；本地 ad-hoc 签名，**未做 Apple 公证**。
 
@@ -140,7 +171,7 @@ HKU发的邮件又多又杂：调课、作业、宣讲会、签证、缴费、�
 ```bash
 cd app
 ./build.sh            # 产出通用二进制 build/HKU 邮件摘要.app
-./package.sh          # 产出 build/release/HKU邮件摘要-2.0.dmg / .pkg
+./package.sh          # 产出 build/release/HKU邮件摘要-2.1.dmg / .pkg
 ```
 
 - 依赖：Xcode Command Line Tools（`swiftc` 5.8+），无需 Xcode 工程
@@ -184,10 +215,13 @@ HKU_KEY_FILE=/path/to/key HKU_NOW=2026-12-11T18:30:00+08:00 ./Test/run-demo-cach
 不用。不配 Key 时用本地规则，仍能分类（7 类）、出日报/周报、找紧急事项；只是概括、重要度、截止时间不如大模型准。
 
 **Q：Key 的额度怎么算？**
-按你选的服务商计费。HKU GenAI 走学生账号在 `api.hku.hk` 的额度；DeepSeek / OpenAI 按 token 收费。实测 895 封约 3 分钟跑完（约 75 次请求 + 2 次概览）。
+按你选的服务商计费。HKU 校内 API 走学生 AI Credits（在 developer.hku.hk 申请/查看），DeepSeek / OpenAI 按 token 收费。实测 895 封约 3 分钟跑完（约 112 次请求 + 2 次概览；网关限速 60 次/分钟，App 用 4 路并发）。
 
 **Q：换模型要重新分析吗？**
 换模型 / 换 Base URL 后，旧缓存签名不匹配会自动失效，下次启动重新分析。也可以直接点设置里的「重新分析全部邮件」。
+
+**Q：设置页刚才卡住了 / 校内 API 连不上怎么办？**
+2.1 已修：输入改为停手 0.7 秒后生效，并给规则分析加了缓存。校内 API 请在 portal 确认用的是上面的两个端点之一；App 的「测试连接」会直接显示 Key / 地址 / 模型哪一步有问题。
 
 **Q：为什么某封邮件归到了「行政事务」不是「课程学习」？**
 那是大模型按内容判断的（例如「签证提醒」虽然来自学院，但本质是行政手续）。分类页每封都带 `kind` 标签（如「签证提醒」「企业参访」），详情里能看到 AI 的一句话概括。个别边界例子可在 `LLMPrompt.system` 里继续加规则。

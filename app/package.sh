@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 APP_NAME="HKU 邮件摘要"
-VERSION="2.0"
+VERSION="2.1"
 APP="build/${APP_NAME}.app"
 DIST="build/dist"
 OUT="build/release"
@@ -42,7 +42,7 @@ pkgbuild --root "$PKGROOT" \
   build/component.pkg >/dev/null
 
 cat > build/welcome.txt <<'TXT'
-HKU 邮件摘要 2.0
+HKU 邮件摘要 2.1
 
 这是一个本地运行的邮件摘要工具：
 · 接入大模型，逐封分析邮件：归类、一句话概括、提炼行动与截止时间
