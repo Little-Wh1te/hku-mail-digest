@@ -6,9 +6,6 @@
   <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-green">
 </p>
 
-![首页](screenshots/home.png)
-
-
 HKU发的邮件又多又杂：调课、作业、宣讲会、签证、缴费、日报周报混在一起。这个 App 的做法是：
 
 - **接入大模型，逐封阅读邮件**（HKU 校内 API：DeepSeek / OpenAI；或 DeepSeek 官方 / OpenAI / 任意 OpenAI 兼容服务）：给出 7 类分类、重要度 1–5、具体类型、概括、建议行动与截止时间（带原文依据）；
@@ -91,7 +88,7 @@ HKU ITS developer portal（`developer.hku.hk` → APIs）给学生提供了两�
 - 密钥保存在 `~/Library/Application Support/HKUMailDigest/llm-config.json`（权限 600）；换模型 / 换提示词会自动让旧缓存失效并重新分析。
 - **实测**：作者用 HKU DeepSeek 的 `DeepSeek-V4.1-Flash-1017` 对 895 封真实邮件做过全量分析，**161 秒跑完、失败 0 封**（75 批 × 12 封、4 路并发；App 内为每批 8 封、同样 4 路并发）。
 - 说明：2026-12-22 在 Azure OpenAI `gpt-4.1-nano` 上实测 400 封约 20 分钟（同样 4 路并发，网关侧响应偏慢）；嫌慢可以切到「HKU DeepSeek（校内）」。
-- 截图的数字来自虚构演示数据（31 封，预置了一份演示用 `llm-demo-cache.json`）。
+- 演示数据在 `app/Test/DemoData`：31 封**虚构**邮件 + 一份预置的 `llm-demo-cache.json`，用来离线预览界面。
 
 ### 它怎么分析
 
@@ -107,16 +104,14 @@ HKU ITS developer portal（`developer.hku.hk` → APIs）给学生提供了两�
 
 ## 界面
 
-| 截图 | 说明 |
-|---|---|
-| ![首页](screenshots/home.png) | **概览**：AI 每日概览 + 统计 → 需要优先处理（未过期的截止 / 需你行动）→ 过去 24 小时重点 → 7 类入口 → AI 每周回顾 |
-| ![紧急事务](screenshots/urgent.png) | **紧急事务**：按紧急程度分组（紧急 / 次紧急 / 需关注 / 已过期放最后），每条给出「做什么 + 什么时候前 + 原文依据」 |
-| ![课程学习](screenshots/course.png) | **分类页**：标题上有「重要 N / 需行动 N」；可搜索、筛选「全部 / 重要 / 需行动」，排序「智能排序 / 最新收到 / 临近截止」；智能排序 = 重要度优先，同重要度下未过期的临近截止在前 |
-| ![求职实习](screenshots/career.png) | 同上（岗位、宣讲会、企业参访…） |
-| ![全部邮件](screenshots/allmail.png) | **全部邮件**：全量列表，搜索 + 「全部 / 重要 / 需行动 / 群发」筛选 |
-| ![设置](screenshots/settings.png) | **设置**：大模型分析、账户、刷新、通知、关于 |
+- **概览**：AI 每日概览 + 统计 → 需要优先处理（未过期的截止 / 需你行动）→ 过去 24 小时重点 → 7 类入口 → AI 每周回顾
+- **紧急事务**：按紧急程度分组（紧急 / 次紧急 / 需关注 / 已过期放最后），每条给出「做什么 + 什么时候前 + 原文依据」
+- **分类页**（课程学习 / 求职实习 / 行政事务 / 活动讲座 / 个人通信 / 通知推广 / 其他）：标题上有「重要 N / 需行动 N」；可搜索、筛选「全部 / 重要 / 需行动」，排序「智能排序 / 最新收到 / 临近截止」；智能排序 = 重要度优先，同重要度下未过期的临近截止在前
+- **全部邮件**：全量列表，搜索 + 「全部 / 重要 / 需行动 / 群发」筛选
+- **设置**：大模型分析（含「测试连接」）、账户、刷新、通知、关于
+- **详情**：点任意一封邮件弹出 AI 概括、建议行动、截止时间（含原文依据）、类型标签与原文链接
 
-点任意一封邮件会弹出详情：AI 概括、建议行动、截止时间（含原文依据）、类型标签、发件人与原文链接。
+> 仓库不放截图；想预览界面可以用 `app/Test/DemoData` 的虚构演示数据启动（见「自己构建」）。
 
 ---
 
@@ -162,7 +157,7 @@ HKU ITS developer portal（`developer.hku.hk` → APIs）给学生提供了两�
 - **API Key**：只存在本机 `~/Library/Application Support/HKUMailDigest/llm-config.json`（权限 600），不写入日志、不进安装包。
 - **AI 分析缓存**：`~/Library/Application Support/HKUMailDigest/llm-cache.json`；首页 / 周报概览也在里面。
 - 设置里的「退出并清除数据」会同时清掉 Cookie、邮件缓存、AI 缓存与 Key。
-- **仓库不含真实数据**：真实邮件快照（`.data/`）、浏览器登录态（`.browser/`）、API Key、构建产物都已写进 `.gitignore`；`screenshots/` 与 `app/Test/DemoData/` 使用的是**虚构演示数据**。
+- **仓库不含真实数据**：真实邮件快照（`.data/`）、浏览器登录态（`.browser/`）、API Key、构建产物都已写进 `.gitignore`；`app/Test/DemoData/` 使用的是**虚构演示数据**；仓库不带真实或演示截图。
 
 ---
 
@@ -195,7 +190,7 @@ HKU_DEMO_DATA="$PWD/Test/DemoData" HKU_DEMO_NOW="2026-12-11T18:30:00+08:00" \
 用 `Test/Snapshot` 离线渲染（ImageRenderer）：
 
 ```bash
-# 以 Test/DemoData 为数据源，重新生成 build/shots 下的截图
+# 以 Test/DemoData 为数据源，在 build/shots 下生成本地预览截图（不提交）
 HKU_SNAPSHOT_DATA="$PWD/Test/DemoData" ./build/snapshot build/shots
 ```
 

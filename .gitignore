@@ -21,3 +21,6 @@ app/.cache/
 .swiftpm/
 *.xcuserstate
 DerivedData/
+
+# 截图只在本地生成，不提交（用 app/Test/DemoData 即可重新预览）
+screenshots/
